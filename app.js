@@ -113,9 +113,19 @@ function setupWheel(w){
  const dots=cards.map(()=>{let c=document.createElementNS(ns,'circle');c.setAttribute('fill','var(--blue)');axis.append(c);return c});
  let frame=0,positions=[],ro,mo;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  function measure(){if(!w.isConnected)return;let h=w.clientHeight;w.style.paddingTop=Math.max(8,(h-cards[0].offsetHeight)/2)+'px';w.style.paddingBottom=Math.max(8,(h-cards.at(-1).offsetHeight)/2)+'px';positions=cards.map(e=>({e,y:e.offsetTop+e.offsetHeight/2}));schedule()}
- function paint(){frame=0;if(!w.isConnected)return;const h=w.clientHeight,width=w.clientWidth,half=Math.max(1,h/2),mid=w.scrollTop+half,bend=reduced?0:Math.min(32,width*.085),base=width-9;
- const xAt=d=>base-bend*d*d;axis.setAttribute('viewBox',`0 0 ${width} ${h}`);line.setAttribute('d',`M ${xAt(-1)} 0 Q ${base+bend} ${half} ${xAt(1)} ${h}`);
- positions.forEach(({e,y},i)=>{const cy=y-w.scrollTop,d=Math.max(-1,Math.min(1,(y-mid)/half)),q=Math.abs(d),visible=cy>=-e.offsetHeight&&cy<=h+e.offsetHeight; e.style.transform=reduced?'none':`translateX(${-bend*d*d}px) perspective(850px) rotateX(${-d*36}deg) scale(${1-q*.15})`;dots[i].setAttribute('cx',xAt(d));dots[i].setAttribute('cy',cy);dots[i].setAttribute('r',String(4.5+(1-q)*2));dots[i].style.display=visible&&cy>=0&&cy<=h?'':'none';});}
+ function paint(){frame=0;if(!w.isConnected)return;
+ const h=w.clientHeight,width=w.clientWidth,half=Math.max(1,h/2),mid=w.scrollTop+half,base=width-9,maxAngle=Math.PI*0.32;
+ axis.setAttribute('viewBox',`0 0 ${width} ${h}`);line.setAttribute('d',`M ${base} 0 L ${base} ${h}`);
+ positions.forEach(({e,y},i)=>{
+   const raw=(y-mid)/half, d=Math.max(-1.25,Math.min(1.25,raw)), angle=d*maxAngle;
+   const projected=reduced?y-w.scrollTop:half+half*Math.sin(angle)/maxAngle;
+   const shift=projected-(y-w.scrollTop), depth=1-Math.cos(angle), visible=reduced||Math.abs(raw)<=1.25;
+   e.style.visibility=visible?'':'hidden';
+   e.style.transform=reduced?'none':`translateY(${shift}px) rotateX(${-angle*180/Math.PI}deg) scaleX(${1-depth*.28})`;
+   e.style.zIndex=String(Math.round(100-Math.abs(d)*40));
+   dots[i].setAttribute('cx',base);dots[i].setAttribute('cy',projected);dots[i].setAttribute('r',String(4.5+Math.max(0,1-Math.abs(d))*2));
+   dots[i].style.display=visible&&projected>=0&&projected<=h?'':'none';
+ });}
  function schedule(){if(!frame)frame=requestAnimationFrame(paint)}
  w.addEventListener('scroll',schedule,{passive:true});measure();
  if(window.ResizeObserver){ro=new ResizeObserver(measure);ro.observe(w);cards.forEach(e=>ro.observe(e));mo=new MutationObserver(()=>{if(!w.isConnected){ro.disconnect();mo.disconnect();cancelAnimationFrame(frame)}});mo.observe(document.querySelector('#main'),{childList:true,subtree:true})}
