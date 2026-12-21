@@ -24,7 +24,7 @@ article{margin:var(--tile-gap) 0}.moreTile,.paymentGrid article,.quickActions bu
 @media(prefers-reduced-motion:reduce){.event{transform:none!important}}
 /* V1.21: vertical axis and depth-only wheel */
 .wheelFrame{position:relative;isolation:isolate}.wheelFrame .timeline{background:none;gap:8px;padding-right:24px;padding-left:0;overflow-anchor:none;overscroll-behavior-y:contain;touch-action:pan-y}.wheelFrame .event{transform-origin:right center;flex-shrink:0;backface-visibility:hidden}.wheelFrame .event:after{display:none}.wheelAxis{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden;z-index:2}.wheelFrame .event{transition:filter .15s!important}
-/* V1.22 unified surfaces and two wheel styles */
+/* V1.23 unified surfaces and two wheel styles */
 body{--tile-radius:12px;--tile-pad:12px;--tile-gap:8px;--tile-line:color-mix(in srgb,var(--muted) 19%,transparent)}
 article,fieldset,.moreTile,.inspirationTile,.inspirationRow,.quickActions button,.menuRow,.cloudrow,.timelineChoice{background:var(--panel);border:1px solid var(--tile-line);border-radius:var(--tile-radius);box-shadow:none}
 .tileIcon,.quickActions button span,.placeholder,.stagefallback{border-radius:8px;background:color-mix(in srgb,var(--blue) 14%,var(--panel));color:var(--blue)}
@@ -35,4 +35,6 @@ button:not(.plain):not(.grip):not(.datebtn),.pick{border-radius:var(--tile-radiu
 .wheelAxis .activeDot{fill:color-mix(in srgb,var(--blue) 55%,white);filter:drop-shadow(0 0 4px var(--blue))}
 .timelineChoice{display:flex;align-items:center;gap:10px;padding:10px;color:inherit;cursor:pointer}.timelineChoice svg{color:var(--blue);flex:none}.timelineChoice span{flex:1}.timelineChoice input{width:20px;min-height:20px;margin:0;accent-color:var(--blue)}.timelineChoice:has(input:checked){border-color:var(--blue)}
 @media(prefers-reduced-motion:reduce){.wheelFrame .event{will-change:auto}}
-</style><header><img src="icon-192.png"><h1>DomCo$t</h1></header><main id="main"></main><nav id="nav"></nav><dialog id="dlg"></dialog><script src="app.js?v=122"></script></html>
+
+.timeline .event.newestEvent,.timeline .event.newestEvent.wheelActive{border:2px solid #39976B!important;box-shadow:0 0 8px #39976B55!important}.historyCard{margin:10px 0}.historyField{margin:8px 0;overflow-wrap:anywhere}.historyField s{color:#d77b7b}.historyField span{color:#39976B}
+</style><header><img src="icon-192.png"><h1>DomCo$t</h1></header><main id="main"></main><nav id="nav"></nav><dialog id="dlg"></dialog><script src="app.js?v=123"></script></html>
