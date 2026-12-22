@@ -70,4 +70,9 @@ input,select,textarea,button:not(.plain):not(.grip):not(.datebtn),dialog,.pick,.
 .backupstack,.share139{gap:7px;padding:var(--tile-pad);border-radius:var(--tile-radius)}
 .backupstack button,.shareActions139 button,.shareActions139 a{box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center;min-height:40px;padding:6px 8px;margin:0;background:var(--panel)!important;color:var(--blue)!important;border:1px solid var(--tile-line)!important;border-radius:var(--tile-radius);font:inherit;text-decoration:none!important;box-shadow:none;line-height:1.2}
 .shareActions139{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.shareActions139>*{min-width:0;overflow-wrap:anywhere}.share139 p{margin:6px 0}.share139 img{margin:8px auto!important}.backupstack h3{margin:0}.backupstack small{line-height:1.35}
-</style><header><img src="public-192.png"><h1>DomCo$t</h1></header><main id="main"></main><nav id="nav"></nav><dialog id="dlg"></dialog><script src="app.js?v=139"></script></html>
+
+/* V1.40: navigation is not a tile */
+#nav button{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:var(--muted)!important}
+#nav button.active{color:var(--blue)!important}
+#nav button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+</style><header><img src="public-192.png"><h1>DomCo$t</h1></header><main id="main"></main><nav id="nav"></nav><dialog id="dlg"></dialog><script src="app.js?v=140"></script></html>
